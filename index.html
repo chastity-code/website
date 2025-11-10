@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chastity Agawa | Portfolio</title>
+  <style>
+    /* ---------- Global Styles ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff5f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: #333;
+      transition: color 0.3s;
+    }
+
+    a:hover {
+      color: #ff8da1;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      color: #222;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffe6ed;
+      padding: 15px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: 700;
+      color: #ff699a;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      font-size: 1em;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      display: block;
+      height: 2px;
+      width: 0;
+      background: #ff8da1;
+      transition: width 0.3s;
+      margin-top: 4px;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ---------- Hero Section ---------- */
+    .hero {
+      text-align: center;
+      padding: 120px 20px 100px;
+      background: linear-gradient(180deg, #ffe6ed 0%, #fff5f8 100%);
+    }
+
+    .hero h1 {
+      font-size: 2.5em;
+      color: #ff699a;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      margin: 15px 0 30px;
+    }
+
+    .hero .btn {
+      background: #ff8da1;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      transition: background 0.3s;
+    }
+
+    .hero .btn:hover {
+      background: #ff699a;
+    }
+
+    /* ---------- About Section ---------- */
+    #about {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+
+    #about img {
+      width: 300px;
+      border-radius: 10px;
+    }
+
+    #about .text {
+      flex: 1;
+    }
+
+    /* ---------- Portfolio Section ---------- */
+    #portfolio h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #ff699a;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .portfolio-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 182, 193, 0.85);
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+      font-weight: 500;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+    }
+
+    .portfolio-item:hover .portfolio-caption {
+      transform: translateY(0);
+    }
+
+    /* ---------- Contact Section ---------- */
+    #contact h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #ff699a;
+    }
+
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border: 1px solid #ffd1dc;
+      border-radius: 8px;
+      font-size: 1em;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #ff8da1;
+    }
+
+    button {
+      background: #ff8da1;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ff699a;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #ffe6ed;
+      color: #555;
+      font-size: 0.9em;
+    }
+
+    footer a {
+      color: #ff699a;
+      margin: 0 8px;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 768px) {
+      #about {
+        flex-direction: column;
+        text-align: center;
+      }
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Chastity Agawa</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <h1>Hi, I'm Chastity Agawa</h1>
+    <p>Creative Designer & Front-End Developer</p>
+    <a href="#portfolio" class="btn">View My Work</a>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <img src="c:\Users\agawa\OneDrive\Pictures\Uploads\20240811_080301112_iOS.jpg " alt="Chastity Agawa Portrait">
+    <div class="text">
+      <h2>About Me</h2>
+      <p>
+        I’m a passionate designer and developer who loves creating elegant, functional, and responsive web experiences.
+        My goal is to craft digital products that inspire and engage users with a balance of aesthetics and usability.
+      </p>
+      <p>
+        With experience in HTML, CSS, JavaScript, and modern frameworks, I focus on clean code and smooth interactions.
+      </p>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <h2>My Work</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="https://adobexdelements.com/wp-content/uploads/2019/10/portfolio-website-template.png " alt="Project 1">
+        <div class="portfolio-caption">Project One</div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://www.imaginetventures.com/wp-content/uploads/2024/01/5467393_1687-scaled.jpg " alt="Project 2">
+        <div class="portfolio-caption">Project Two</div>
+      </div>
+      <div class="portfolio-item">
+        <img src=" https://www.searchenginejournal.com/wp-content/uploads/2023/08/best-landing-page-examples-64e6080f990bb-sej.png" alt="Project 3">
+        <div class="portfolio-caption">Project Three</div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://cdn.dribbble.com/userupload/3491528/file/original-a5f9fee3ce5916d074650056ee864bda.png?compress=1&resize=1504x1128 " alt="Project 4">
+        <div class="portfolio-caption">Project Four</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Chastity Agawa | All Rights Reserved</p>
+    <p>
+      <a href="#">LinkedIn</a> |agawachastity@gmail.com
+      <a href="#">GitHub</a> |chastity-codes
+      <a href="#">Instagram</a>chast.99
+    </p>
+  </footer>
+
+  <script>
+    // ----- Contact Form Validation -----
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      alert('Thank you, ' + name + '! Your message has been sent successfully.');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
